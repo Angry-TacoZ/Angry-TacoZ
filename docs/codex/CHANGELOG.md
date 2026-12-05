@@ -1,5 +1,9 @@
 # Codex-wide instruction changelog
 
+## 2026-12-04
+
+- Changed the Firebase browser key gate to require a documented review of website restrictions and effective API access. The CogFit Jobs App Check repair exposed how default browser-key settings could block an unrelated release. Unsafe API access, exposed credentials, and unverified required access controls remain blockers.
+
 ## 2026-11-25
 
 - Published the global instructions and established a pull request workflow for keeping this copy aligned with the local rules.
