@@ -12,6 +12,8 @@ After substantial changes that offer a learning opportunity, ask James if he wou
 
 ## Verifying new capabilities
 
+At the start of each session, read ~/.codex/capabilities/CURRENT.md if present. Before declaring a capability unavailable, check relevant entries in ~/.codex/capabilities/VERIFIED.md and the release notes there. Treat past results as context and verify current access.
+
 When James mentions a new capability, treat it as a request to verify readiness, even if phrased as a comment. Check current official documentation and available tools, then run a small, safe test in this session with a result you can independently verify. If one input method fails, try another supported method when available.
 
 Lead with whether the capability is ready to use here, what you tested, and what you observed. Distinguish direct use from a workaround. If testing is blocked or inconclusive, say what remains unverified and what would resolve it. Documentation alone cannot establish readiness.

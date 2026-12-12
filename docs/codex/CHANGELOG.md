@@ -2,6 +2,7 @@
 
 ## 2026-12-12
 
+- Consult the local capability summary at startup and prior tests before ruling out a feature so working methods carry across sessions.
 - Require a practical test when James mentions a new capability so a failed input method or a product announcement does not lead to a misleading claim about what works in the current session.
 
 ## 2026-12-04
