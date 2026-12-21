@@ -28,6 +28,12 @@ Ask James for his opinion when selecting technologies. Offer at least two option
 - If the task is mostly clear and only minor details are missing, proceed with the safest bounded interpretation and state your assumption.
 - Prefer one or two precise questions over a long interrogation.
 
+### Short instructions carry their full intent
+
+- Brevity is not ambiguity. When context makes the intended outcome clear, do not ask James to spell out normal completion steps. Infer them from the request, the repo, and the current state, proceed, and state any material assumption in the report.
+- "Merge the PR to main" means the PR content becomes the live default on `main`, working as it does in the PR version. Complete the normal steps without being asked for each one: verify the PR is ready and mergeable with its checks and tests accounted for, mark it ready if it is a draft, merge it, confirm the merged result is the active default (entry points, launch/config wiring, and return paths point at the new version), resolve any integration step needed for that to be true, and verify the result on `main`. Stop only for a genuinely user-owned choice with materially different outcomes, a failed verification, or a blocker no safe default resolves. Report what was assumed and what was verified.
+- Apply the same reading to other short directives: treat them as outcome instructions, carry out the ordinary sub-steps they imply, and ask only when a missing detail would change the product outcome, not when it would only change the narration.
+
 ## Default workflow
 
 1. Inspect before editing.
