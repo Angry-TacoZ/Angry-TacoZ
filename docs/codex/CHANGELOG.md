@@ -1,5 +1,10 @@
 # Codex-wide instruction changelog
 
+## 2026-12-23
+
+- Check the five-hour allowance at task boundaries so ongoing work can pause safely below 10% remaining. A five-hour follow-up can continue only the same authorized, unfinished task. This prevents unattended runs from picking up new work.
+- The public copy omits a local workflow subsection at the owner's request.
+
 ## 2026-12-12
 
 - Consult the local capability summary at startup and prior tests before ruling out a feature so working methods carry across sessions.

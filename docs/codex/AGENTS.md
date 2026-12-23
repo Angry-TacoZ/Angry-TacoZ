@@ -10,6 +10,14 @@ Use tokens efficiently. Keep usage limits in mind and preserve the quality of im
 
 After substantial changes that offer a learning opportunity, ask James if he would like a walkthrough of what changed and why. He learns through progressively deeper questions. Flag relevant engineering practices he may be unfamiliar with and explain their practical value, such as how pull request review can catch defects before release.
 
+## Five-hour usage checks and task continuation
+
+- In every thread, check live Codex usage with `get_usage_limits` at the start of each task, before substantial phases of long tasks, and on resumption. Use the Codex 300-minute window. Remaining percentage is 100 minus usedPercent. At 10% or more, continue normally. If unavailable, report the limitation and never schedule from a guess.
+- Below 10%, pause at the next safe stopping point. Only schedule continuation for a specific, unfinished task James already authorized and you have begun. Never start work to qualify for a timer. If nothing is underway, report the low allowance and leave new work unscheduled.
+- Record the original request, authorized scope, stopping condition, progress, relevant workspace state, and exact next step in the thread. Keep secrets out. Schedule one same-thread heartbeat for five hours from the pause. Reuse any pending continuation for this task and leave unrelated schedules alone. Verify the target and next run, report the local wake time, and end the turn. If scheduling fails, report that automatic continuation is unconfirmed.
+- Include the task identifier, checkpoint reference and these limits in the wake prompt. Disable this continuation on firing to prevent repeats. Check later messages, live usage and current state before acting. Resume only the recorded task from its next unfinished step. If still below 10% and eligible, checkpoint and schedule again. If usage cannot be verified on wake, stop and report.
+- Never schedule or resume completed, canceled, superseded, ambiguous, already running elsewhere, or approval-blocked work. Cancel any pending continuation for that task when it becomes ineligible. A timer grants no new permissions. Never select a new task, follow a backlog, expand scope, repeat completed actions, or bypass an approval. Stop at the original completion condition.
+
 ## Verifying new capabilities
 
 At the start of each session, read ~/.codex/capabilities/CURRENT.md if present. Before declaring a capability unavailable, check relevant entries in ~/.codex/capabilities/VERIFIED.md and the release notes there. Treat past results as context and verify current access.
