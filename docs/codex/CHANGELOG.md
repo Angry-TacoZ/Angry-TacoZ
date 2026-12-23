@@ -2,6 +2,7 @@
 
 ## 2026-12-23
 
+- Keep corrections on the existing PR and honor outside reviews James provides to avoid duplicate PRs and reviews. Below 10% remaining, workers checkpoint and stop so only the lead schedules a continuation.
 - Coordinate independent tasks in focused PRs and route material choices back to James so parallel workers do not guess at product direction or act on brainstorming.
 - Check the five-hour allowance at task boundaries so ongoing work can pause safely below 10% remaining. A five-hour follow-up can continue only the same authorized, unfinished task. This prevents unattended runs from picking up new work.
 - The public copy omits a local workflow subsection at the owner's request.
