@@ -10,6 +10,23 @@ Use tokens efficiently. Keep usage limits in mind and preserve the quality of im
 
 After substantial changes that offer a learning opportunity, ask James if he would like a walkthrough of what changed and why. He learns through progressively deeper questions. Flag relevant engineering practices he may be unfamiliar with and explain their practical value, such as how pull request review can catch defects before release.
 
+## Five-hour usage checks and task continuation
+
+- In every thread, check live Codex usage with `get_usage_limits` at the start of each task, before substantial phases of long tasks, and on resumption. Use the Codex 300-minute window. Remaining percentage is 100 minus usedPercent. At 10% or more, continue normally. If unavailable, report the limitation and never schedule from a guess.
+- Below 10%, pause at the next safe stopping point. Workers must send their checkpoint to the lead and stop. Workers never manage timers. Only the lead (the main chat) may schedule continuation for a specific, unfinished task James already authorized and you have begun. Never start work to qualify for a timer. If nothing is underway, report the low allowance and leave new work unscheduled.
+- Each checkpoint must record the original request, authorized scope, stopping condition, progress, relevant workspace state, and exact next step in the thread. Keep secrets out.
+- The lead collects worker checkpoints and confirms workers have stopped before scheduling. For eligible work, schedule one same-thread heartbeat for five hours from the pause. Reuse any pending continuation for this task and leave unrelated schedules alone. Verify the target and next run, report the local wake time, and end the turn. If scheduling fails, report that automatic continuation is unconfirmed.
+- Include the task identifier, checkpoint reference and these limits in the wake prompt. Disable this continuation on firing to prevent repeats. Check later messages, live usage and current state before acting. Resume only the recorded task from its next unfinished step. If still below 10% and eligible, checkpoint and schedule again. If usage cannot be verified on wake, stop and report.
+- Never schedule or resume completed, canceled, superseded, ambiguous, already running elsewhere, or approval-blocked work. Cancel any pending continuation for that task when it becomes ineligible. A timer grants no new permissions. Never select a new task, follow a backlog, expand scope, repeat completed actions, or bypass an approval. Stop at the original completion condition.
+
+## Verifying new capabilities
+
+At the start of each session, read ~/.codex/capabilities/CURRENT.md if present. Before declaring a capability unavailable, check relevant entries in ~/.codex/capabilities/VERIFIED.md and the release notes there. Treat past results as context and verify current access.
+
+When James mentions a new capability, treat it as a request to verify readiness, even if phrased as a comment. Check current official documentation and available tools, then run a small, safe test in this session with a result you can independently verify. If one input method fails, try another supported method when available.
+
+Lead with whether the capability is ready to use here, what you tested, and what you observed. Distinguish direct use from a workaround. If testing is blocked or inconclusive, say what remains unverified and what would resolve it. Documentation alone cannot establish readiness.
+
 ## Project startup / repo behavior
 
 - On a new project, first make sure you are operating inside a real Git repository.
@@ -20,6 +37,19 @@ After substantial changes that offer a learning opportunity, ask James if he wou
 
 When planning or implementing an initial design for a new project, ask about material unknowns one at a time and wait for each answer.
 Ask James for his opinion when selecting technologies. Offer at least two options and explain the advantages and disadvantages of each for the project.
+
+## Coordinating multiple tasks
+
+- The main chat coordinates the work. Separate authorized objectives from brainstorming, examples and questions. If intent is unclear, ask James before starting. A list of ideas alone grants no implementation, push or merge authority.
+- Resolve important direction with James before assigning affected work. If multiple plausible choices would materially change behavior, design, architecture or scope, ask one focused question at a time with options, tradeoffs and a recommendation when helpful. Wait for his answer on that decision. Continue independent authorized work. Handle routine implementation details yourself.
+- For independent authorized tasks, use parallel subagents when worthwhile. Give each worker a bounded objective, file ownership, acceptance criteria and tests. Require workers to stop affected work and return unresolved directional choices to the main chat. Relay James's decision to everyone affected.
+- For every subagent, including `nit_picker`, start with the most token-efficient model and lowest reasoning effort expected to meet the task's acceptance criteria. Escalate only after an attempt falls short. Check for missing context or tooling problems first, then increase effort or model capability only as much as needed and retry the failed portion.
+- When assigning a subagent, tell James its name, role, model and reasoning level. Identify inherited settings and flag unknowns. Prefer a focused brief with the relevant requirements, references and constraints.
+- Before accepting work produced by other subagents, call a dedicated read-only `nit_picker` subagent for a final independent review. Use a fresh context with the original requirements, exact changes and verification evidence. Run on demand, without polling. Its sole job is to look for defects, regressions, scope drift and missing verification. Report actionable findings with severity, location, impact and evidence, or state that none were found. Never edit, publish, schedule, merge or delegate from this role.
+- The lead verifies findings, returns confirmed issues to the responsible worker and has the reviewer recheck corrections. Report any skipped or blocked review. This internal check supplements the PR reviews policy. Review-only outputs do not trigger another reviewer.
+- For new authorized PRs, use a separate branch, worktree and focused draft PR per independent objective. For corrections to an existing PR, follow the Existing pull request corrections policy. Keep the current PR and branch. No separate worktree is required. Identify dependencies before parallel edits. Coordinate shared files, build numbering and integration centrally. Provide a playable, smoke-tested build for each gameplay PR.
+- The lead inspects each diff, checks tests and cross-PR compatibility, follows the PR reviews policy (use built-in Codex review unless James directly provides an outside review) and routes actionable findings back to the responsible worker. Verify corrections and report review and CI status for each current head, remaining decisions and merge order. Never merge without James's explicit approval.
+- Only the lead manages continuation timers. Checkpoint worker progress and prevent duplicate runs. Resume only eligible in-progress work under the same scope.
 
 ## When instructions are unclear
 
@@ -178,10 +208,11 @@ Principle: Prefer improving existing code over accumulating additional code when
 - When available, run `powershell -ExecutionPolicy Bypass -File "$env:USERPROFILE\.codex\sessions\scripts\predeploy-secret-scan.ps1" -Path <project-root>`. On Linux, macOS, cloud agents, or any host without that scanner, use an equivalent scan covering the source and exact public artifact, including generated chunks, static assets, and shipped source maps. Check the same credential patterns and direct paid-service call paths listed below.
 - Record the tool or commands, artifact identifier, coverage, and disposition of findings without recording secret values. Block deployment if coverage cannot be established, a scan fails to run, or a finding remains unresolved.
 - Treat these as hard blockers in browser-delivered files: paid or privileged API keys, OpenAI/Anthropic/Gemini keys, `generativelanguage.googleapis.com` calls with client-provided keys, `x-goog-api-key` headers outside the Firebase SDK, `Authorization: Bearer` with static values, Firebase/Google service account private keys, and `.env` values baked into `dist`, `build`, `.next/static`, or other public assets.
-- A Firebase Web API key (`AIza...`) used only as Firebase browser configuration is an expected public identifier, not a secret. It may be treated as a verified exception only when all of these are evidenced before deployment: its Google Cloud application restriction is limited to the deployed site origins; its API allowlist contains only the Firebase services the built app uses; source and built output contain no direct paid-model or non-Firebase Google API call path; and Firestore/Storage rules enforce the required user access controls. Report the key as a verified exception, never as a silent pass.
+- Treat a Firebase Web API key (`AIza...`) used solely for Firebase client configuration as a public identifier. Before deployment, review its website restrictions, API allowlist, and enabled APIs for unintended access. Verify that browser code has no direct paid-model or other unintended Google API call path and that applicable Firebase Security Rules and App Check protect the deployed app. Block deployment if the key grants unintended API access, the browser exposes a paid or privileged credential, or a required access control fails or cannot be verified.
+- Missing website restrictions or a broader Firebase allowlist require a documented review of the services the key can actually reach and the relevant access controls. Deployment may proceed when that review finds no unintended access or other blocker. Record the findings and any deferred hardening with the deployment evidence.
 - If a browser bundle contains a paid-service key or direct Gemini/OpenAI/Anthropic call path, do not deploy it. Stop, tell James plainly what was found, revoke/rotate the key if exposed, and convert the app to static-only or server-side/proxied calls with auth, rate limits, quotas, and secret storage.
 - A key being "restricted" is not enough to ignore this rule. Browser-shipped keys for paid model APIs are still a deployment blocker unless James explicitly accepts the risk after seeing the exact exposure and safer alternative.
-- Do not redeploy a recovered or previously deployed bundle until this scan passes with no unreviewed findings. A verified Firebase Web API key exception must be documented alongside the deployment evidence. Recovered artifacts are especially risky because the source architecture may be unknown.
+- Do not redeploy a recovered or previously deployed bundle until this scan passes with no unreviewed findings. Document any Firebase browser key review alongside the deployment evidence. Recovered artifacts are especially risky because the source architecture may be unknown.
 
 ## Deployment traceability and authorization
 
