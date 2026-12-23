@@ -2,6 +2,7 @@
 
 ## 2026-12-23
 
+- Start workers and reviewers at the lowest suitable model and reasoning settings to conserve tokens. Escalate only after a failed attempt warrants it.
 - Identify delegated roles and settings, and use an independent read-only reviewer to catch defects before accepting worker changes.
 - Keep corrections on the existing PR and honor outside reviews James provides to avoid duplicate PRs and reviews. Below 10% remaining, workers checkpoint and stop so only the lead schedules a continuation.
 - Coordinate independent tasks in focused PRs and route material choices back to James so parallel workers do not guess at product direction or act on brainstorming.
