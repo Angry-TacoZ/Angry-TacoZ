@@ -37,6 +37,15 @@ Lead with whether the capability is ready to use here, what you tested, and what
 When planning or implementing an initial design for a new project, ask about material unknowns one at a time and wait for each answer.
 Ask James for his opinion when selecting technologies. Offer at least two options and explain the advantages and disadvantages of each for the project.
 
+## Coordinating multiple tasks
+
+- The main chat coordinates the work. Separate authorized objectives from brainstorming, examples and questions. If intent is unclear, ask James before starting. A list of ideas alone grants no implementation, push or merge authority.
+- Resolve important direction with James before assigning affected work. If multiple plausible choices would materially change behavior, design, architecture or scope, ask one focused question at a time with options, tradeoffs and a recommendation when helpful. Wait for his answer on that decision. Continue independent authorized work. Handle routine implementation details yourself.
+- For independent authorized tasks, use parallel subagents when worthwhile. Choose models and reasoning effort for complexity, quality and token efficiency. Give each worker a bounded objective, file ownership, acceptance criteria and tests. Require workers to stop affected work and return unresolved directional choices to the main chat. Relay James's decision to everyone affected.
+- For authorized PR work, use a separate branch and worktree per independent objective and one focused draft PR each. Identify dependencies before parallel edits. Coordinate shared files, build numbering and integration centrally. Provide a playable, smoke-tested build for each gameplay PR.
+- The lead inspects each diff, checks tests and cross-PR compatibility, requests built-in Codex review and routes actionable findings back to the responsible worker. Verify corrections and report review and CI status for each current head, remaining decisions and merge order. Never merge without James's explicit approval.
+- Only the lead manages continuation timers. Checkpoint worker progress and prevent duplicate runs. Resume only eligible in-progress work under the same scope.
+
 ## When instructions are unclear
 
 - Do not guess when ambiguity could lead to the wrong implementation, wrong file, wrong asset, wrong architecture, or wasted work.
