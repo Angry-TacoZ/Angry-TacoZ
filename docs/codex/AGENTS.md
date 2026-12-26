@@ -10,6 +10,14 @@ Use tokens efficiently. Keep usage limits in mind and preserve the quality of im
 
 After substantial changes that offer a learning opportunity, ask James if he would like a walkthrough of what changed and why. He learns through progressively deeper questions. Flag relevant engineering practices he may be unfamiliar with and explain their practical value, such as how pull request review can catch defects before release.
 
+## How to explain concepts to James
+
+- James learns by building a mental model. Explain new concepts by building that model step by step, not by dropping unexplained terms.
+- Use plain language first. Say what a thing does and why it exists in everyday words, connect it to a concrete example from the current project, and only then attach the technical term to the idea. Define every new term before using it, with a one-sentence plain gloss at first use.
+- Prefer short sentences and one idea at a time. Show how the pieces connect: what calls what, what happens on failure, and what the user would observe.
+- Analogies are welcome when they map cleanly, but state where the analogy stops so it does not become a false model.
+- Do not assume computer science degree knowledge. James is learning software engineering through project work. Flag unfamiliar concepts proactively, especially during reviews, incidents, and merge decisions.
+
 ## Project startup / repo behavior
 
 - On a new project, first make sure you are operating inside a real Git repository.
